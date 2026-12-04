@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UMIT Archive 09 - الشامل (صوت + رسومات)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+        :root { --bg-main:#0d172a; --header-blue:#2188e3; --header-blue-light:#3ca0f5; --box-border:#1e3a5f; --btn-border:#2b5c8a; --text-white:#fff; --text-gray:#8fa5c2; }
+        * { box-sizing:border-box; font-family:'Tajawal',sans-serif; margin:0; padding:0; }
+        body { background-color:var(--bg-main); color:var(--text-white); display:flex; justify-content:center; padding:15px; min-height:100vh; }
+        .container { width:100%; max-width:450px; display:flex; flex-direction:column; gap:15px; }
+        .header-card { background:linear-gradient(135deg,var(--header-blue),var(--header-blue-light)); border-radius:20px; padding:15px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 4px 15px rgba(0,0,0,.2); }
+        .header-text h1 { font-size:24px; font-weight:800; margin-bottom:5px; }
+        .header-text p { font-size:14px; font-weight:500; opacity:.9; }
+        .header-img-container { width:85px; height:85px; border-radius:15px; overflow:hidden; border:2px solid rgba(255,255,255,.3); flex-shrink:0; }
+        .header-img-container img { width:100%; height:100%; object-fit:cover; }
+        .divider-line { height:4px; background-color:var(--box-border); border-radius:2px; margin:10px 0 5px; }
+        .menu-title { color:var(--text-gray); font-size:16px; text-align:right; margin-bottom:5px; }
+        .menu-box { border:1.5px solid var(--box-border); border-radius:20px; padding:20px; display:flex; flex-direction:column; gap:15px; }
+        .section-title { font-size:18px; font-weight:700; text-align:right; margin-top:10px; }
+        .test-btn { background:transparent; border:1.5px solid var(--btn-border); border-radius:12px; padding:15px; color:var(--text-white); text-align:right; cursor:pointer; transition:all .2s; display:flex; flex-direction:column; gap:5px; }
+        .test-btn:hover { background-color:rgba(33,136,227,.1); border-color:var(--header-blue); }
+        .test-btn h3 { font-size:18px; font-weight:700; }
+        .test-btn p { font-size:13px; color:var(--text-gray); font-weight:500; }
+        .quiz-screen,.result-screen { display:none; flex-direction:column; gap:20px; }
+        .progress-bar { width:100%; height:6px; background-color:var(--box-border); border-radius:3px; overflow:hidden; }
+        .progress { height:100%; background-color:var(--header-blue); width:0%; transition:.3s; }
+        .question-text { font-size:20px; font-weight:700; line-height:1.6; margin-bottom:10px; }
+        .option-btn { background:transparent; border:1.5px solid var(--btn-border); border-radius:12px; padding:15px; color:var(--text-white); text-align:right; font-size:16px; font-weight:500; cursor:pointer; transition:.2s; font-family:inherit; margin-bottom:10px; width:100%; }
+        .option-btn:hover { border-color:var(--header-blue); }
+        .option-btn.correct { background-color:#10b981; border-color:#10b981; color:white; }
+        .option-btn.wrong { background-color:#ef4444; border-color:#ef4444; color:white; }
+        .result-screen h2 { font-size:28px; text-align:center; color:var(--header-blue-light); }
+        .score-display { font-size:50px; font-weight:800; text-align:center; margin:20px 0; }
+        .return-btn { background-color:var(--header-blue); color:white; border:0; border-radius:12px; padding:15px; font-size:18px; font-weight:700; cursor:pointer; font-family:inherit; }
+        .footer-dua { text-align:center; color:var(--text-gray); font-size:14px; margin-top:20px; font-style:italic; }
+    </style>
+</head>
+<body>
+<div class="container" id="main-container">
+    <div id="menu-screen">
+        <div class="header-card">
+            <div class="header-text"><h1>UMIT Archive 09</h1><p>الاختبار الشامل: الصوت + الرسومات (19 صورة)</p></div>
+            <div class="header-img-container"><img src="header.jpg" alt="Header Image" onerror="this.style.display='none'"></div>
+        </div>
+        <div class="divider-line"></div>
+        <div class="menu-title">اختر نوع الاختبار</div>
+        <div class="menu-box">
+            <div class="section-title">1) اختبار عام</div>
+            <button class="test-btn" onclick="startQuiz('general')"><h3>الاختبار العام الشامل</h3><p>كل الأسئلة مختلطة (صوت + رسومات) – 41 سؤال</p></button>
+            <div class="section-title">2) مستويات (كل مستوى يشمل المادتين)</div>
+            <button class="test-btn" onclick="startQuiz('easy')"><h3>المستوى السهل</h3><p>أسئلة مباشرة من الشيت – 11 سؤال</p></button>
+            <button class="test-btn" onclick="startQuiz('medium')"><h3>المستوى المتوسط</h3><p>أسئلة تحتاج تمييز وفهم – 14 سؤال</p></button>
+            <button class="test-btn" onclick="startQuiz('hard')"><h3>المستوى الصعب</h3><p>أسئلة دقيقة وتفصيلية – 16 سؤال</p></button>
+        </div>
+        <div class="footer-dua">اللهم لا سهل إلا ما جعلته سهلاً.. بالتوفيق للجميع 🤍</div>
+    </div>
+    <div id="quiz-screen" class="quiz-screen">
+        <div class="progress-bar"><div id="progress" class="progress"></div></div>
+        <div id="question-text" class="question-text"></div>
+        <div id="options-container"></div>
+    </div>
+    <div id="result-screen" class="result-screen">
+        <h2>النتيجة النهائية</h2><div id="score-display" class="score-display"></div>
+        <p id="result-message" style="text-align:center;font-size:18px;margin-bottom:30px"></p>
+        <button class="return-btn" onclick="goToMenu()">العودة للقائمة الرئيسية</button>
+        <div class="footer-dua">اللهم انفعنا بما علمتنا وعلمنا ما ينفعنا 🤍</div>
+    </div>
+</div>
+<script>
+// بنك الأسئلة الشامل من النص المرسل: 41 سؤالاً
+const allQuestions = [
+// الصوت - سهل
+{level:'easy',q:'ماذا يمثل الصوت في الوسائط المتعددة؟',options:['اهتزاز ميكانيكي ينتقل عبر وسط','صورة ثابتة','فيديو متحرك','نص مكتوب'],ans:0},
+{level:'easy',q:'ما هي وحدة قياس التردد (Frequency)؟',options:['ديسيبل (dB)','هرتز (Hz)','بايت (Byte)','بت (Bit)'],ans:1},
+{level:'easy',q:'أي من التالي يعتبر من صيغ ملفات الصوت غير المضغوطة (Uncompressed)؟',options:['MP3','WAV','AAC','OGG'],ans:1},
+{level:'easy',q:'ما هي التقنية التي تحول النص إلى كلام مسموع؟',options:['Speech Recognition','TTS (Text-to-Speech)','ADC','DAC'],ans:1},
+{level:'easy',q:'ما هي التقنية التي تحول الكلام المنطوق إلى نص مكتوب؟',options:['TTS','Speech Recognition','MIDI','Filtering'],ans:1},
+// الصوت - متوسط
+{level:'medium',q:'ما هي الخصائص الأساسية الأربعة للصوت؟',options:['السعة، التردد، الشكل الموجي، المدة','التردد، الحجم، اللون، النغمة','السعة، الضغط، الترميز، المدة','الشكل، التردد، الصدى، الحجم'],ans:0},
+{level:'medium',q:'ماذا تحدد السعة (Amplitude) في الموجة الصوتية؟',options:['نوع الصوت','طول الصوت','شدة الصوت (مرتفع أم منخفض)','حدة الصوت'],ans:2},
+{level:'medium',q:'أي من التالي يعتبر من عيوب الصوت التناظري (Analog)؟',options:['سهولة المعالجة','يتأثر بالضوضاء والتشويش بسهولة','ثبات الجودة عند النقل','إمكانية ضغطه بسهولة'],ans:1},
+{level:'medium',q:'ما هو أول مرحلة من مراحل تحويل الصوت التناظري إلى رقمي؟',options:['الترميز (Encoding)','الكمية (Quantization)','العينة (Sampling)','الضغط (Compression)'],ans:2},
+{level:'medium',q:'أي من التالي يعتبر من عيوب الصوت الرقمي؟',options:['سهولة المعالجة','إمكانية ضغط الملفات','الحاجة إلى تحويل تناظري-رقمي (ADC)','ثبات الجودة عند النقل'],ans:2},
+{level:'medium',q:'في ملفات الأقراص المدمجة (CD)، ما هو معدل العينة (Sampling Rate) الشائع؟',options:['44,100 عينة في الثانية','16,000 عينة في الثانية','96,000 عينة في الثانية','8,000 عينة في الثانية'],ans:0},
+{level:'medium',q:'أي من صيغ الملفات التالية تدعم الضغط بدون فقدان (Lossless)؟',options:['MP3','AAC','OGG','FLAC'],ans:3},
+{level:'medium',q:'ما هي وظيفة تقنية الفلترة (Filtering) في معالجة الصوت؟',options:['تقليل حجم الملف','إزالة الضوضاء أو تحسين النقاء','تغيير صيغة الملف','تسجيل الصوت'],ans:1},
+// الصوت - صعب
+{level:'hard',q:'ما هي العلاقة بين دقة التكميم (Bit Depth) وحجم الملف؟',options:['كلما زادت الدقة قل حجم الملف','كلما زادت الدقة زاد حجم الملف','لا توجد علاقة بينهما','كلما زادت الدقة زادت الضوضاء'],ans:1},
+{level:'hard',q:'في الصوت الرقمي، إذا كان عمق البت (Bit Depth) هو 16-bit، فكم عدد المستويات المتاحة؟',options:['256 مستوى','65,536 مستوى','1,024 مستوى','44,100 مستوى'],ans:1},
+{level:'hard',q:'ماذا يعني مصطلح التكميم (Quantization)؟',options:['أخذ عينات متقطعة من الموجة','تحويل كل عينة إلى قيمة رقمية ضمن مدى معين','تخزين القيم الرقمية في ملف','ضغط الملف الصوتي'],ans:1},
+{level:'hard',q:'ما هي الصيغة الرياضية الصحيحة لحساب حجم ملف الصوت؟',options:['(معدل العينة × عمق البت × عدد القنوات × الزمن) / 8','معدل العينة × عمق البت','عدد القنوات × الزمن','(معدل العينة × الزمن) / 2'],ans:0},
+{level:'hard',q:'ما هو الفرق بين ضغط الصوت (Lossy) و (Lossless)؟',options:['لا يوجد فرق','Lossy يفقد جزء من الجودة لتقليل الحجم، بينما Lossless يحافظ على الجودة كاملة','Lossless يفقد الجودة أكثر','Lossy يستخدم للطباعة فقط'],ans:1},
+{level:'hard',q:'ماذا يعني معدل البت (Bit Rate) في الصوت؟',options:['عدد البتات المعالجة في الثانية','عمق البت لكل عينة','عدد القنوات الصوتية','سرعة النقل'],ans:0},
+{level:'hard',q:'أي من صيغ الملفات التالية لا يحتوي على صوت فعلي بل يحتوي على بيانات موسيقية (أوامر تشغيل)؟',options:['WAV','MP3','MIDI','AAC'],ans:2},
+{level:'hard',q:'في معالجة الصوت، ماذا تعني تقنية "التوليف الرقمي" (Digital Synthesis)؟',options:['إزالة الضوضاء','إنشاء صوت باستخدام خوارزميات (مثل MIDI Synthesizer)','ضغط الملفات','تحويل النص إلى كلام'],ans:1},
+// الرسومات - سهل
+{level:'easy',q:'مما تتكون الرسومات النقطية (Bitmap)؟',options:['من معادلات رياضية','من شبكة من النقاط الصغيرة تسمى بكسلات','من نصوص مكتوبة','من أشكال هندسية'],ans:1},
+{level:'easy',q:'أي من التالي يعتبر من صيغ ملفات الرسومات المتجهية؟',options:['PNG','JPEG','SVG','BMP'],ans:2},
+{level:'easy',q:'أي نموذج لوني يستخدم في شاشات العرض والأجهزة الإلكترونية؟',options:['CMYK','RGB','HSV','Pantone'],ans:1},
+{level:'easy',q:'أي من التالي يعتبر مثالاً شائعاً للرسومات النقطية؟',options:['الشعارات (Logos)','الصور الفوتوغرافية','الخطوط (Fonts)','الرموز البسيطة'],ans:1},
+{level:'easy',q:'في نموذج HSV، ماذا يعني حرف H؟',options:['السطوع (Brightness)','التشبع (Saturation)','التدرج/اللون (Hue)','الشفافية (Hue)'],ans:2},
+{level:'easy',q:'ماذا يحدث لجودة الرسومات النقطية عند تكبيرها؟',options:['تتحسن جودتها','تتأثر جودتها وتصبح مشوشة','تبقى ثابتة','تتحول إلى متجهية'],ans:1},
+// الرسومات - متوسط
+{level:'medium',q:'على ماذا تعتمد الرسومات المتجهية (Vector) في إنشائها؟',options:['البكسلات','المعادلات الرياضية للنقاط والخطوط والمنحنيات','الصور الفوتوغرافية','الفلاتر والتأثيرات'],ans:1},
+{level:'medium',q:'أي من التالي يعتبر من عيوب الرسومات المتجهية؟',options:['تتأثر جودتها عند التكبير','حجمها كبير جداً','غير مناسبة للصور الفوتوغرافية الواقعية','صعوبة تعديل عناصرها'],ans:2},
+{level:'medium',q:'نموذج CMYK هو نموذج:',options:['جمعي (Additive) يُنشأ بالضوء','طرحي (Subtractive) يُستخدم للطباعة ويعتمد على امتصاص الضوء','يُستخدم في الشاشات فقط','لا علاقة له بالألوان'],ans:1},
+{level:'medium',q:'ما هي الوظيفة التي تحول البيانات المجردة إلى تمثيلات مرئية يسهل إدراكها في الرسومات؟',options:['الهوية البصرية','التوضيح البصري','الدعم الجمالي','التحكم في الانتباه'],ans:1},
+{level:'medium',q:'أي من التالي يعتبر من مميزات الرسومات النقطية؟',options:['قابلة للتكبير بلا فقدان الجودة','حجمها صغير جداً','غنية بالألوان والتدريجات ومناسبة للصور الواقعية','صعوبة تعديل العناصر'],ans:2},
+{level:'medium',q:'في عناصر التصميم الجرافيكي، ماذا يعني الملمس (Texture)؟',options:['الشكل الهندسي للعنصر','الإحساس البصري أو اللمسي الذي ينقله سطح العنصر','الفراغ المحيط بالعنصر','اتجاه الخطوط'],ans:1},
+// الرسومات - صعب
+{level:'hard',q:'لماذا تعتبر الرسومات المتجهية خفيفة الحجم مقارنة بالنقطية؟',options:['لأنها لا تحتوي على ألوان كثيرة','لأنها تعتمد على المعادلات الرياضية بدلاً من تخزين بيانات كل بكسل','لأنها مضغوطة بصيغة MP3','لأنها لا تحتوي على خطوط'],ans:1},
+{level:'hard',q:'ماذا يحمل كل بكسل (Pixel) في الرسومات النقطية؟',options:['معلومات عن المعادلة الرياضية','معلومات عن اللون والموقع','معلومات عن حجم الملف','معلومات عن نوع الخط'],ans:1},
+{level:'hard',q:'ما هو الفرق بين الأشكال الهندسية (Geometric) والأشكال العضوية (Organic)؟',options:['الهندسية منتظمة رياضية، والعضوية حرة غير منتظمة','الهندسية للطباعة، والعضوية للشاشات','لا يوجد فرق','الهندسية ملونة، والعضوية أبيض وأسود'],ans:0},
+{level:'hard',q:'ماذا تعني المساحة السلبية (Negative Space) في التصميم؟',options:['المساحة التي تشغلها الأشكال','الخلفية أو الفراغ المحيط بالعناصر','الألوان الداكنة','الخطوط العريضة'],ans:1},
+{level:'hard',q:'أي من التالي يعتبر من عناصر التصميم الجرافيكي التي تخلق إحساساً بالحركة والحيوية؟',options:['الاتجاه الأفقي','الاتجاه العمودي','الاتجاه المائل (Diagonal)','الاتجاه الدائري'],ans:2},
+{level:'hard',q:'ما هو التحدي المعاصر الذي يتعلق بتصميم الرسومات الذي يراعي احتياجات ذوي الإعاقة؟',options:['التوازن بين الجمال والوظيفة','الوصول الرقمي (Accessibility)','سرعة التطور التقني','حقوق الملكية الفكرية'],ans:1},
+{level:'hard',q:'أي من مبادئ التصميم الجيد يعني الوضوح والبساطة في التصميم؟',options:['التوازن','البساطة','الإيقاع','الوحدة'],ans:1},
+{level:'hard',q:'من القضايا التقنية والأخلاقية في تصميم الرسومات:',options:['التلاحم بالصور','حقوق النشر والملكية الفكرية','الوصول الرقمي','معدل تحديث الشاشة'],ans:1}
+];
+let currentQuestions=[], currentQuestionIndex=0, score=0;
+const menuScreen=document.getElementById('menu-screen'), quizScreen=document.getElementById('quiz-screen'), resultScreen=document.getElementById('result-screen');
+const questionText=document.getElementById('question-text'), optionsContainer=document.getElementById('options-container'), progress=document.getElementById('progress');
+const scoreDisplay=document.getElementById('score-display'), resultMessage=document.getElementById('result-message');
+function shuffleArray(array){ for(let i=array.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [array[i],array[j]]=[array[j],array[i]];} return array; }
+function startQuiz(level){ menuScreen.style.display='none'; resultScreen.style.display='none'; quizScreen.style.display='flex'; currentQuestions=level==='general'?shuffleArray([...allQuestions]):shuffleArray(allQuestions.filter(q=>q.level===level)); currentQuestionIndex=0; score=0; showQuestion(); }
+function showQuestion(){ if(currentQuestionIndex>=currentQuestions.length){showResult();return;} const currentQ=currentQuestions[currentQuestionIndex]; progress.style.width=`${(currentQuestionIndex/currentQuestions.length)*100}%`; questionText.innerText=currentQ.q; optionsContainer.innerHTML=''; currentQ.options.forEach((option,index)=>{const btn=document.createElement('button');btn.className='option-btn';btn.innerText=option;btn.onclick=()=>checkAnswer(index,btn);optionsContainer.appendChild(btn);}); }
+function checkAnswer(selectedIndex,btn){const currentQ=currentQuestions[currentQuestionIndex],allBtns=optionsContainer.querySelectorAll('.option-btn');allBtns.forEach(b=>b.disabled=true);if(selectedIndex===currentQ.ans){btn.classList.add('correct');score++;}else{btn.classList.add('wrong');allBtns[currentQ.ans].classList.add('correct');}setTimeout(()=>{currentQuestionIndex++;showQuestion();},1200);}
+function showResult(){quizScreen.style.display='none';resultScreen.style.display='flex';progress.style.width='100%';scoreDisplay.innerText=`${score} / ${currentQuestions.length}`;const percentage=(score/currentQuestions.length)*100;if(percentage===100){resultMessage.innerText='ممتاز! علامة كاملة 🎉';}else if(percentage>=70){resultMessage.innerText='جيد جداً، استمر في المراجعة 👍';}else if(percentage>=50){resultMessage.innerText='مقبول، تحتاج لمراجعة الشيت مرة أخرى 📖';}else{resultMessage.innerText='تحتاج إلى مراجعة شاملة للمحاضرة 😔';}}
+function goToMenu(){resultScreen.style.display='none';quizScreen.style.display='none';menuScreen.style.display='block';}
+</script>
+</body>
+</html>
